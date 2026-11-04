@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    
+
+    <nav class="bg-blue-700 text-white p-4 shadow-md">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="font-bold text-xl tracking-wide">🥚 Smart Nrecap</h1>
+            <div class="flex gap-4 text-sm font-medium">
+                <a href="/" class="hover:text-blue-200">Dasbor</a>
+                <a href="/rekap" class="hover:text-blue-200">Rekap Transaksi</a>
+                <a href="/riwayat" class="hover:text-blue-200">Riwayat Obrolan</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto p-6 md:p-8 mt-4">
+        
+ 
+        <section class="mb-8">
+     
+            <% const stokTong = produk.find(p => p.tipe === 'stok' && p.satuan === 'Tong'); %>
+            
+            <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl shadow-xl p-8 text-white flex flex-col items-center">
+                <h2 class="text-blue-100 text-lg font-semibold mb-2">SISA STOK TONG GUDANG</h2>
+                <div class="text-7xl font-black mb-2"><%= stokTong ? stokTong.jumlah : 0 %></div>
+                <p class="text-sm text-blue-200">Diperbarui secara *real-time* via asisten AI</p>
+            </div>
+        </section>
+
+   
+        <section class="bg-white rounded-xl shadow border border-gray-200 p-6">
+            <h3 class="text-lg font-bold text-gray-700 mb-4 border-b pb-3">📈 Rekap Penjualan Hari Ini</h3>
+            
+    
+            <% const jualTong = produk.find(p => p.tipe === 'penjualan' && p.satuan === 'Tong'); %>
+            <% const jualKilo = produk.find(p => p.tipe === 'penjualan' && p.satuan === 'Kilo'); %>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+         
+                <div class="flex justify-between items-center bg-emerald-50 p-5 rounded-xl border border-emerald-200">
+                    <div>
+                        <p class="text-emerald-900 font-bold uppercase text-sm tracking-wide">Penjualan Grosir</p>
+                        <p class="text-xs text-emerald-600 mt-1"><%= jualTong ? jualTong.keterangan : '' %></p>
+                    </div>
+                    <div class="text-4xl font-black text-emerald-700">
+                        <%= jualTong ? jualTong.jumlah : 0 %> <span class="text-lg font-semibold">Tong</span>
+                    </div>
+                </div>
+
+          
+                <div class="flex justify-between items-center bg-amber-50 p-5 rounded-xl border border-amber-200">
+                    <div>
+                        <p class="text-amber-900 font-bold uppercase text-sm tracking-wide">Penjualan Eceran</p>
+                        <p class="text-xs text-amber-600 mt-1"><%= jualKilo ? jualKilo.keterangan : '' %></p>
+                    </div>
+                    <div class="text-4xl font-black text-amber-700">
+                        <%= jualKilo ? jualKilo.jumlah : 0 %> <span class="text-lg font-semibold">Kg</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
