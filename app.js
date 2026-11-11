@@ -11,14 +11,16 @@ const PORT = 5173;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-
+// Logger
 app.use(logger);
 
+// Body Parser 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Rute Aplikasi
 app.use('/api', apiRoutes);
-
 app.use('/', webRoutes);
-
-
 
 app.listen(PORT, () => {
     console.log(`Server Express berhasil menyala. Akses di http://localhost:${PORT}`);
