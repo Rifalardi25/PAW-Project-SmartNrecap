@@ -1,12 +1,19 @@
 const express = require('express');
 const router = express.Router();
-const homeController = require('../controllers/homeController');
+const {
+    renderDashboard,
+    renderRekapPage,
+    tambahProduk,
+    renderEditPage,
+    updateProduk,
+    hapusProduk
+} = require('../controllers/homeController');
 
-router.get('/', homeController.getHomePage);
-router.post('/produk/tambah', homeController.storeProduk);
-
-router.get('/produk/edit/:id', homeController.getEditPage);
-router.post('/produk/edit/:id', homeController.updateProduk);
-router.post('/produk/hapus/:id', homeController.deleteProduk);
+router.get('/', renderDashboard);
+router.get('/rekap', renderRekapPage);
+router.post('/produk/tambah', tambahProduk);
+router.get('/produk/edit/:id', renderEditPage);
+router.post('/produk/edit/:id', updateProduk);
+router.post('/produk/hapus/:id', hapusProduk);
 
 module.exports = router;

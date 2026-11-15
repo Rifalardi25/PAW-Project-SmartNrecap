@@ -4,6 +4,7 @@ const logger = require('./middlewares/logger');
 
 const apiRoutes = require('./routes/api');
 const webRoutes = require('./routes/web');
+const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
 const PORT = 5173;
@@ -20,6 +21,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Rute Aplikasi
 app.use('/api', apiRoutes);
+app.use('/', chatRoutes);
 app.use('/', webRoutes);
 
 app.listen(PORT, () => {
