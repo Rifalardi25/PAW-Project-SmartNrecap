@@ -70,8 +70,8 @@
 
 1. **Clone repositori ini**
    ```bash
-   git clone https://github.com/username-anda/nama-repositori.git
-   cd nama-repositori
+   git clone https://github.com/Rifalardi25/PAW-Project-SmartNrecap.git
+   cd PAW-Project-SmartNrecap
    ```
 
 2. **Instal seluruh dependensi**
@@ -126,3 +126,11 @@
     "message": "Laku grosir 2 tong dan buka eceran 1 tong"
   }
   ```
+
+  ---
+  ### Halaman Dashboard & AI
+<img width="1279" height="799" alt="image" src="https://github.com/user-attachments/assets/f6632745-f6f4-47ab-b64c-d372dde2c38c" />
+
+  ---
+  ### Halaman Rekap & Input Manual
+  <img width="1279" height="799" alt="image" src="https://github.com/user-attachments/assets/9886e5a9-f8a2-4d50-a298-55c104bef94c" />
