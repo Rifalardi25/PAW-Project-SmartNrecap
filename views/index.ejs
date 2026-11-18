@@ -233,7 +233,6 @@
             if (!pesanBersih) return;
 
             tambahPesan('Anda', pesanBersih, 'user');
-            messageInput.value = '';
             setStatusLoading(true);
 
             try {
@@ -247,13 +246,16 @@
 
                 if (!response.ok || !result.success) {
                     tambahPesan('Sistem', result.message || 'Gagal memproses permintaan.', 'error');
+                    messageInput.value = pesanBersih;
                     return;
                 }
 
+                messageInput.value = '';
                 tambahPesan('Asisten Nrecap', result.data.reply, 'ai');
                 perbaruiPanelStok(result.data.ringkasan);
             } catch (error) {
                 tambahPesan('Sistem', 'Koneksi ke server terputus. Silakan coba lagi.', 'error');
+                messageInput.value = pesanBersih;
             } finally {
                 setStatusLoading(false);
                 messageInput.focus();
