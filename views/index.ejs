@@ -3,24 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Nrecap - Dasbor & Asisten AI</title>
+    <title>Smart Telurecap - Dasbor Operasional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+    </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
+<body class="bg-[#F7F6F2] text-stone-800 font-sans min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-stone-900">
     
-    <nav class="bg-blue-700 text-white p-4 shadow-md">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="/" class="font-bold text-xl tracking-wide flex items-center gap-2">
-                <span>🥚</span> Smart Nrecap
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex justify-between items-center">
+            <a href="/" class="flex items-center gap-3 group">
+                <span class="w-8 h-8 rounded-lg bg-zinc-900 flex items-center justify-center text-amber-400 shadow-xs group-hover:bg-zinc-800 transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C8.13 2 5 7.45 5 13.5C5 18.19 8.13 22 12 22C15.87 22 19 18.19 19 13.5C19 7.45 15.87 2 12 2Z"/>
+                    </svg>
+                </span>
+                <div class="flex items-baseline gap-2.5">
+                    <span class="font-bold text-base tracking-tight text-zinc-900">Smart Telurecap</span>
+                    <span class="hidden sm:inline-block font-mono text-[11px] text-stone-500 bg-stone-100 border border-stone-200 px-2 py-0.5 rounded">GUDANG & ECERAN</span>
+                </div>
             </a>
-            <div class="flex gap-5 text-sm font-medium">
-                <a href="/" class="text-white font-bold border-b-2 border-white pb-1">Dasbor & AI</a>
-                <a href="/rekap" class="text-blue-200 hover:text-white transition">Rekap & Input Manual</a>
-            </div>
-        </div>
-    </nav>
 
-    <main class="max-w-7xl w-full mx-auto p-4 md:p-6 flex-1">
+            <nav class="flex items-center gap-1 bg-stone-100 p-1 rounded-lg border border-stone-200/80 text-xs font-semibold">
+                <a href="/" class="px-3.5 py-1.5 rounded-md bg-white text-zinc-900 shadow-xs transition">
+                    Dasbor & AI
+                </a>
+                <a href="/rekap" class="px-3.5 py-1.5 rounded-md text-stone-600 hover:text-zinc-900 transition">
+                    Rekap & Audit
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 md:px-6 py-6 md:py-8 flex-1">
         <% 
             const sekarang = new Date();
             const isHariIni = (tanggal) => {
@@ -64,101 +95,130 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
-            <%# PANEL KIRI: Ringkasan Stok Gudang & Rekap Penjualan Hari Ini %>
-            <div class="lg:col-span-5 space-y-6">
-                <section id="kartuStokUtama" class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl shadow-lg p-7 text-white flex flex-col items-center transition-all duration-300">
-                    <h2 class="text-blue-100 text-sm font-semibold tracking-wider uppercase mb-2">Sisa Stok Tong Gudang</h2>
-                    <div id="sisaStokTong" class="text-6xl md:text-7xl font-black mb-1"><%= sisaStokTong %></div>
-                    <p class="text-xs text-blue-200">Tersinkronisasi otomatis dengan database</p>
+            <%# PANEL KIRI: Saldo Stok Gudang & Ringkasan Harian %>
+            <div class="lg:col-span-5 space-y-5">
+                <section id="kartuStokUtama" class="bg-zinc-900 rounded-xl p-6 md:p-7 text-stone-50 border border-zinc-800 shadow-xs transition-all duration-300 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-mono text-[11px] tracking-widest uppercase text-stone-400">Saldo Stok Gudang</span>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-0.5 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Tersinkronisasi
+                        </span>
+                    </div>
+
+                    <div class="flex items-baseline gap-3">
+                        <div id="sisaStokTong" class="text-6xl md:text-7xl font-extrabold tracking-tight tabular-nums text-white"><%= sisaStokTong %></div>
+                        <span class="text-lg font-medium text-amber-400">Tong utuh</span>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-stone-400">
+                        <span>Akumulasi masuk dikurangi keluar</span>
+                        <span class="font-mono text-stone-300">PostgreSQL Live</span>
+                    </div>
                 </section>
 
-                <section class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-                    <div class="flex justify-between items-center mb-4 border-b pb-3">
-                        <h3 class="text-base font-bold text-gray-700">📈 Rekap Penjualan Hari Ini</h3>
-                        <a href="/rekap" class="text-xs font-semibold text-blue-600 hover:underline">Audit Tabel →</a>
+                <section class="bg-white rounded-xl border border-stone-200 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                    <div class="flex justify-between items-center mb-5 pb-3.5 border-b border-stone-100">
+                        <div>
+                            <h2 class="text-sm font-bold text-zinc-900">Pergerakan Hari Ini</h2>
+                            <p class="text-xs text-stone-500 mt-0.5">Rekapitulasi transaksi berjalan</p>
+                        </div>
+                        <a href="/rekap" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-800 transition">
+                            <span>Buka Tabel</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </a>
                     </div>
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center bg-emerald-50 p-4 rounded-xl border border-emerald-200">
-                            <div>
-                                <p class="text-emerald-900 font-bold uppercase text-xs tracking-wide">Penjualan Grosir</p>
-                                <p class="text-xs text-emerald-600 mt-0.5">Total terjual utuh hari ini</p>
+
+                    <div class="divide-y divide-stone-100">
+                        <div class="py-3.5 first:pt-0 flex justify-between items-center">
+                            <div class="flex items-start gap-3">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 mt-1.5 shrink-0"></span>
+                                <div>
+                                    <p class="text-sm font-semibold text-zinc-900">Penjualan Grosir</p>
+                                    <p class="text-xs text-stone-500">Keluar per tong utuh hari ini</p>
+                                </div>
                             </div>
-                            <div class="text-3xl font-black text-emerald-700">
-                                <span id="totalJualGrosir"><%= totalJualGrosir %></span> <span class="text-sm font-semibold">Tong</span>
+                            <div class="text-right tabular-nums">
+                                <span id="totalJualGrosir" class="text-2xl font-bold text-zinc-900"><%= totalJualGrosir %></span>
+                                <span class="text-xs font-medium text-stone-500 ml-1">Tong</span>
                             </div>
                         </div>
 
-                        <div class="flex justify-between items-center bg-amber-50 p-4 rounded-xl border border-amber-200">
-                            <div>
-                                <p class="text-amber-900 font-bold uppercase text-xs tracking-wide">Penjualan Eceran</p>
-                                <p class="text-xs text-amber-600 mt-0.5">Dari <span id="totalBukaEceran"><%= totalBukaEceran %></span> Tong dibuka hari ini</p>
+                        <div class="py-3.5 last:pb-0 flex justify-between items-center">
+                            <div class="flex items-start gap-3">
+                                <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                                <div>
+                                    <p class="text-sm font-semibold text-zinc-900">Penjualan Eceran</p>
+                                    <p class="text-xs text-stone-500">Dari <span id="totalBukaEceran" class="font-semibold text-stone-700 tabular-nums"><%= totalBukaEceran %></span> tong dibuka hari ini</p>
+                                </div>
                             </div>
-                            <div class="text-3xl font-black text-amber-700">
-                                <span id="totalJualEceranKilo"><%= totalJualEceranKilo %></span> <span class="text-sm font-semibold">Kg</span>
+                            <div class="text-right tabular-nums">
+                                <span id="totalJualEceranKilo" class="text-2xl font-bold text-zinc-900"><%= totalJualEceranKilo %></span>
+                                <span class="text-xs font-medium text-stone-500 ml-1">Kg</span>
                             </div>
                         </div>
                     </div>
                 </section>
             </div>
 
-            <%# PANEL KANAN: Antarmuka Chatbot AI %>
-            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-gray-200 flex flex-col h-[560px] lg:h-[620px] overflow-hidden">
-                <div class="px-5 py-4 border-b border-gray-200 bg-slate-50 flex justify-between items-center">
+            <%# PANEL KANAN: Konsol Pencatatan Berbasis Percakapan %>
+            <div class="lg:col-span-7 bg-white rounded-xl border border-stone-200 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col h-[560px] lg:h-[620px] overflow-hidden">
+                <div class="px-5 py-4 border-b border-stone-200 bg-stone-50/70 flex justify-between items-center">
                     <div>
-                        <h2 class="text-base font-bold text-blue-900">Asisten Virtual Smart Nrecap</h2>
-                        <p class="text-xs text-slate-500">Catat penjualan, stok masuk, atau koreksi lewat pesan teks</p>
+                        <h2 class="text-sm font-bold text-zinc-900">Asisten Pencatatan Stok</h2>
+                        <p class="text-xs text-stone-500 mt-0.5">Ketik laporan grosir, buka eceran, atau koreksi entri terakhir</p>
                     </div>
-                    <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
-                        Aktif
+                    <span class="font-mono text-[11px] font-medium text-stone-600 bg-white border border-stone-200 px-2.5 py-1 rounded-md">
+                        AI Siap
                     </span>
                 </div>
 
-                <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-4 bg-gray-50">
+                <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-4 bg-[#FAF9F6]">
                     <div class="flex flex-col items-start max-w-[85%]">
-                        <span class="text-xs text-gray-500 mb-1 px-1">Asisten Nrecap</span>
-                        <div class="bg-white text-gray-800 border border-gray-200 px-4 py-3 rounded-2xl rounded-bl-sm text-sm leading-relaxed shadow-sm">
-                            Halo, Saya merupakan asisten AI Smart Nrecap!!! <br>
-                            Silahkan laporkan transaksi telur hari ini 
-                            (contoh: "laku 2 tong", "buka 1 tong buat eceran", atau "ecer laku 5 kilo"). Angka stok di sisi kiri akan otomatis diperbarui.
+                        <span class="font-mono text-[11px] text-stone-400 mb-1 px-0.5">Sistem</span>
+                        <div class="bg-white text-stone-700 border border-stone-200 px-4 py-3 rounded-xl rounded-tl-xs text-sm leading-relaxed shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+                            Silakan laporkan transaksi harian dengan bahasa sehari-hari, misalnya <span class="font-mono text-xs bg-stone-100 text-zinc-900 px-1.5 py-0.5 rounded">"laku 2 tong"</span>, <span class="font-mono text-xs bg-stone-100 text-zinc-900 px-1.5 py-0.5 rounded">"buka 1 tong buat eceran"</span>, atau <span class="font-mono text-xs bg-stone-100 text-zinc-900 px-1.5 py-0.5 rounded">"ecer laku 5 kilo"</span>. Saldo di panel kiri akan langsung diperbarui.
                         </div>
                     </div>
 
                     <div id="typingIndicator" class="hidden items-start">
-                        <div class="bg-white border border-gray-200 px-4 py-2.5 rounded-2xl text-xs text-gray-500 italic shadow-sm">
-                            Asisten sedang memproses data...
+                        <div class="bg-white border border-stone-200 px-3.5 py-2 rounded-lg text-xs text-stone-500 font-mono">
+                            Memproses transaksi...
                         </div>
                     </div>
                 </div>
 
-                <div class="px-4 py-2.5 bg-white border-t border-gray-100 flex gap-2 overflow-x-auto">
-                    <button type="button" onclick="kirimCepat('Laku 2 tong')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-full px-3 py-1 text-xs whitespace-nowrap transition">
+                <div class="px-4 py-2.5 bg-white border-t border-stone-100 flex gap-2 overflow-x-auto">
+                    <button type="button" onclick="kirimCepat('Laku 2 tong')" class="bg-stone-50 hover:bg-stone-100 text-stone-700 border border-stone-200 rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap transition">
                         + Laku 2 tong
                     </button>
-                    <button type="button" onclick="kirimCepat('Buka 1 tong buat eceran')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-full px-3 py-1 text-xs whitespace-nowrap transition">
+                    <button type="button" onclick="kirimCepat('Buka 1 tong buat eceran')" class="bg-stone-50 hover:bg-stone-100 text-stone-700 border border-stone-200 rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap transition">
                         + Buka 1 tong eceran
                     </button>
-                    <button type="button" onclick="kirimCepat('Ecer laku 5 kilo')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-full px-3 py-1 text-xs whitespace-nowrap transition">
+                    <button type="button" onclick="kirimCepat('Ecer laku 5 kilo')" class="bg-stone-50 hover:bg-stone-100 text-stone-700 border border-stone-200 rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap transition">
                         + Ecer laku 5 kilo
                     </button>
-                    <button type="button" onclick="kirimCepat('Berapa sisa stok tong saat ini?')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-200 rounded-full px-3 py-1 text-xs whitespace-nowrap transition">
+                    <button type="button" onclick="kirimCepat('Berapa sisa stok tong saat ini?')" class="bg-stone-50 hover:bg-stone-100 text-stone-600 border border-stone-200 rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap transition">
                         Cek sisa stok
                     </button>
                 </div>
 
-                <form id="chatForm" class="p-4 bg-white border-t border-gray-200 flex gap-3">
+                <form id="chatForm" class="p-3.5 bg-white border-t border-stone-200 flex gap-2.5">
                     <input 
                         type="text" 
                         id="messageInput" 
-                        placeholder="Ketik laporan transaksi atau pertanyaan stok..." 
+                        placeholder="Tulis laporan transaksi atau koreksi..." 
                         maxlength="500" 
                         autocomplete="off" 
                         required
-                        class="flex-1 px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                        class="flex-1 px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-lg text-sm text-zinc-900 placeholder:text-stone-400 focus:bg-white focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 outline-none transition"
                     >
                     <button 
                         type="submit" 
                         id="sendBtn" 
-                        class="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition shadow-sm"
+                        class="bg-zinc-900 hover:bg-zinc-800 disabled:bg-stone-300 text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition cursor-pointer"
                     >
                         Kirim
                     </button>
@@ -184,9 +244,9 @@
             document.getElementById('totalBukaEceran').textContent = ringkasan.totalBukaEceran;
 
             const kartu = document.getElementById('kartuStokUtama');
-            kartu.classList.add('ring-4', 'ring-blue-300');
+            kartu.classList.add('ring-2', 'ring-amber-400');
             setTimeout(() => {
-                kartu.classList.remove('ring-4', 'ring-blue-300');
+                kartu.classList.remove('ring-2', 'ring-amber-400');
             }, 900);
         }
 
@@ -197,18 +257,18 @@
                 : 'flex flex-col items-start max-w-[85%]';
 
             const label = document.createElement('span');
-            label.className = 'text-xs text-gray-500 mb-1 px-1';
+            label.className = 'font-mono text-[11px] text-stone-400 mb-1 px-0.5';
             label.textContent = pengirim;
 
             const bubble = document.createElement('div');
-            bubble.className = 'px-4 py-3 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap break-words shadow-sm ';
+            bubble.className = 'px-4 py-3 rounded-xl text-sm leading-relaxed whitespace-pre-wrap break-words ';
 
             if (tipe === 'user') {
-                bubble.className += 'bg-blue-600 text-white rounded-br-sm';
+                bubble.className += 'bg-zinc-900 text-stone-50 rounded-tr-xs';
             } else if (tipe === 'error') {
-                bubble.className += 'bg-red-50 text-red-700 border border-red-200 rounded-bl-sm';
+                bubble.className += 'bg-rose-50 text-rose-800 border border-rose-200 rounded-tl-xs';
             } else {
-                bubble.className += 'bg-white text-gray-800 border border-gray-200 rounded-bl-sm';
+                bubble.className += 'bg-white text-stone-800 border border-stone-200 rounded-tl-xs shadow-[0_1px_2px_rgba(0,0,0,0.02)]';
             }
 
             bubble.textContent = teks;
@@ -251,7 +311,7 @@
                 }
 
                 messageInput.value = '';
-                tambahPesan('Asisten Nrecap', result.data.reply, 'ai');
+                tambahPesan('Asisten Telurecap', result.data.reply, 'ai');
                 perbaruiPanelStok(result.data.ringkasan);
             } catch (error) {
                 tambahPesan('Sistem', 'Koneksi ke server terputus. Silakan coba lagi.', 'error');
