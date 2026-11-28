@@ -7,7 +7,7 @@ const webRoutes = require('./routes/web');
 const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
-const PORT = 5173;
+const PORT = process.env.PORT || 5173;
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -24,6 +24,10 @@ app.use('/api', apiRoutes);
 app.use('/', chatRoutes);
 app.use('/', webRoutes);
 
-app.listen(PORT, () => {
-    console.log(`Server Express berhasil menyala. Akses di http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server Express berhasil menyala. Akses di http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;

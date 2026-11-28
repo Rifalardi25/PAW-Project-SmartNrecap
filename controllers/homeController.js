@@ -101,7 +101,10 @@ const renderEditPage = async (req, res) => {
         if (!produk) {
             return res.redirect('/rekap');
         }
-        return res.render('edit', { produk });
+        return res.render('edit', {
+            title: 'Edit Transaksi - Smart Telurecap',
+            produk
+        });
     } catch (error) {
         console.error('Gagal membuka halaman edit:', error);
         return res.status(500).send('Gagal memuat halaman edit.');
